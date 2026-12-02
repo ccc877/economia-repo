@@ -47,7 +47,7 @@ Las **externalidades negativas** se producen cuando una actividad genera costes 
 
 Las **externalidades positivas** se producen cuando una actividad beneficia a terceros sin que quien la genera reciba una compensación completa por ello, como ocurre con la inversión en I+D o con la educación, que benefician a toda la sociedad además de a quien invierte. Como el mercado no retribuye ese beneficio adicional, se genera **subproducción**: se produce menos de lo que la sociedad desearía.
 
-Para corregir las externalidades negativas, el Estado dispone de tres instrumentos: la **regulación directa**, mediante prohibiciones y restricciones (zonas de bajas emisiones, prohibición de fumar en espacios cerrados) o límites máximos y mercados de derechos de emisión (licencias transferibles de contaminación); y los **impuestos pigouvianos**, que gravan la producción o el consumo del bien contaminante para igualar el coste privado con el coste social, como los impuestos especiales sobre los hidrocarburos o el tabaco.
+Para corregir las externalidades negativas, el Estado dispone de tres instrumentos. Puede establecer **prohibiciones**, como la de fumar en espacios cerrados; fijar **límites de emisión** y crear mercados de derechos de emisión, que permiten a las empresas intercambiar licencias para contaminar dentro del límite total; y aplicar **impuestos pigouvianos**, que encarecen la producción o el consumo contaminante para que su precio refleje mejor el coste social, como ocurre con los impuestos especiales sobre los hidrocarburos o el tabaco.
 
 Para fomentar las externalidades positivas, el Estado utiliza **subvenciones y transferencias públicas** (becas de estudio, financiación de proyectos de I+D+i) y la **regulación protectora**, cuyo instrumento principal es el sistema de patentes: un monopolio legal temporal, generalmente de veinte años, que permite al inventor capturar el beneficio de su innovación y así incentivar la inversión en investigación.
 
@@ -109,12 +109,13 @@ El Estado utiliza tres instrumentos. El **sistema tributario** distingue entre i
 
 ```{r}
 #| label: tbl-irpf
-#| tbl-cap: "Tramos del IRPF en España (tipos marginales)"
+#| tbl-cap: "Tarifa general del IRPF en Álava (tipos marginales)"
 
 df_irpf <- data.frame(
-  Tramo = c("De 0 a 12 450 €", "De 12 450 a 20 200 €", "De 20 200 a 35 200 €",
-            "De 35 200 a 60 000 €", "De 60 000 a 300 000 €", "Más de 300 000 €"),
-  Tipo  = c("19 %", "24 %", "30 %", "37 %", "45 %", "47 %")
+  Tramo = c("De 0 a 17 720 €", "De 17 720 a 35 440 €", "De 35 440 a 53 160 €",
+            "De 53 160 a 75 910 €", "De 75 910 a 105 130 €", "De 105 130 a 140 130 €",
+            "De 140 130 a 204 270 €", "Más de 204 270 €"),
+  Tipo  = c("23 %", "28 %", "35 %", "40 %", "45 %", "46 %", "47 %", "49 %")
 )
 
 kable(df_irpf, format = if (knitr::is_latex_output()) "latex" else "html", booktabs = TRUE, col.names = c("Base liquidable", "Tipo marginal")) |>
@@ -122,7 +123,7 @@ kable(df_irpf, format = if (knitr::is_latex_output()) "latex" else "html", bookt
                 latex_options = c("scale_down", "hold_position"))
 ```
 
-El IRPF es un impuesto directo, personal y progresivo. Como muestra la @tbl-irpf, los tipos son **marginales**: una persona con una base liquidable de 25 000 € no paga el 30 % sobre el total, sino el 19 % sobre los primeros 12 450 €, el 24 % sobre el siguiente tramo, y así sucesivamente. Esto garantiza que siempre compense obtener un salario mayor.
+El IRPF es un impuesto directo, personal y progresivo. Como muestra la @tbl-irpf, los tipos son **marginales**: una persona con una base liquidable general de 25 000 € no paga el 35 % sobre el total; aplica el 23 % a los primeros 17 720 € y el 28 % al resto hasta 25 000 €. La tabla recoge la tarifa general foral de Álava; la cuota final también depende de las circunstancias personales y familiares y de las deducciones aplicables.
 
 ::: {.callout-warning}
 ### El debate entre eficiencia y equidad: el «cubo que gotea»
@@ -340,7 +341,7 @@ $$\text{Mayor capital humano} \rightarrow \text{Mayor productividad} \rightarrow
 La brecha salarial de género es la diferencia entre la remuneración media de hombres y mujeres, habitualmente expresada como el porcentaje que representa el salario de las mujeres por debajo del de los hombres.
 :::
 
-Existen distintas formas de medirla, y la magnitud varía según la metodología. La **brecha no ajustada (o en bruto)** compara el salario medio de todos los hombres y todas las mujeres sin tener en cuenta el tipo de jornada, el sector o el nivel educativo; es la cifra más elevada porque refleja también factores estructurales como la segregación ocupacional o el «techo de cristal». La **brecha por hora trabajada** aísla el efecto de la duración de la jornada, por lo que suele resultar menor. La **brecha ajustada** compara a hombres y mujeres con características laborales y personales comparables —mismo puesto, sector, experiencia y contrato— y es la medición más precisa de la discriminación salarial directa.
+Existen distintas formas de medirla, y la magnitud varía según la metodología. La **brecha no ajustada (o en bruto)** compara el salario medio de todos los hombres y todas las mujeres sin tener en cuenta el tipo de jornada, el sector o el nivel educativo; recoge tanto diferencias de composición como posibles diferencias salariales dentro de grupos comparables. La **brecha por hora trabajada** compara la remuneración media por hora y elimina el efecto directo de trabajar distinto número de horas, pero no controla por sí sola otras diferencias. La **brecha ajustada** estima la diferencia que queda al comparar personas con características observables similares, como sector, ocupación o experiencia. Ese residuo no mide directamente la discriminación: también puede incluir factores relevantes que los datos no observan o no recogen en el modelo.
 
 ```{r}
 #| label: tbl-brecha-salarial
@@ -350,14 +351,14 @@ df_brecha <- data.frame(
   Tipo = c("No ajustada (bruta)", "Por hora trabajada", "Ajustada"),
   Qué_mide = c(
     "Diferencia salarial media total, sin controlar variables",
-    "Diferencia por hora, neutralizando la duración de la jornada",
-    "Diferencia entre puestos, sectores y experiencia comparables"
+    "Diferencia entre remuneraciones medias por hora trabajada",
+    "Diferencia residual tras controlar algunas características observables"
   ),
-  Magnitud = c("La más alta", "Intermedia", "La más baja")
+  Magnitud = c("Incluye diferencias de composición y salariales", "No controla por sí sola otras características", "No equivale a una medida directa de discriminación")
 )
 
 kable(df_brecha, format = if (knitr::is_latex_output()) "latex" else "html", booktabs = TRUE,
-      col.names = c("Tipo de brecha", "Qué mide", "Magnitud relativa")) |>
+      col.names = c("Tipo de brecha", "Qué mide", "Cómo interpretarla")) |>
   kable_styling(full_width = FALSE, bootstrap_options = c("striped", "hover"),
                 latex_options = c("scale_down", "hold_position"))
 ```
@@ -387,7 +388,7 @@ El **desempleo cíclico** se genera en las crisis económicas, cuando la caída 
 
 ::: {.callout-tip}
 ### Caso real: la crisis financiera de 2008 en España
-El desempleo nacional pasó de aproximadamente el 8 % en 2007 a superar el 26 % en 2013. El modelo económico español, muy dependiente de la construcción y el turismo, sufrió una contracción drástica cuando estos sectores se paralizaron, lo que provocó el cierre de numerosas pequeñas y medianas empresas y una fuerte caída del consumo interno. La recuperación posterior se apoyó en políticas de estímulo, como las inversiones públicas en infraestructura, y en reformas laborales.
+El desempleo pasó de alrededor del 8 % en 2007 a superar el 26 % en 2013. El estallido de la burbuja inmobiliaria provocó una fuerte caída de la construcción y arrastró actividades relacionadas; al mismo tiempo, la crisis financiera y la contracción del comercio mundial redujeron la inversión, las exportaciones y el consumo. El turismo también retrocedió en 2009, pero no se paralizó y más adelante contribuyó a la recuperación. La vuelta al crecimiento desde 2013-2014 tuvo varias causas, entre ellas el avance de las exportaciones, la recuperación gradual de la demanda y del turismo, la mejora de las condiciones financieras y los cambios de política económica. El Plan E impulsó temporalmente la obra pública en 2008-2009, pero no explica por sí solo la recuperación de los años posteriores.
 :::
 
 ::: {.callout-tip}
@@ -397,18 +398,60 @@ El colapso de sectores industriales tradicionales, como la siderurgia y la const
 
 #### La medición del desempleo
 
-En España, el desempleo se mide a través de dos fuentes complementarias. La **Encuesta de Población Activa (EPA)**, elaborada por el Instituto Nacional de Estadística, es una investigación continua publicada trimestralmente desde 1964; toma una muestra de unas 60 000 familias y considera desempleada a toda persona mayor de 16 años que haya buscado empleo activamente en la última semana sin encontrarlo. En el segundo trimestre de 2024 registró 2,7 millones de desempleados, una tasa de paro del 11,27 %.
+En España, el desempleo se mide a través de dos fuentes complementarias. La **Encuesta de Población Activa (EPA)**, elaborada por el Instituto Nacional de Estadística, es una encuesta continua y trimestral que se realiza desde 1964. Para que una persona de 16 o más años se clasifique como parada debe no haber trabajado durante la semana de referencia, haber buscado empleo activamente en las cuatro semanas anteriores y estar disponible para empezar a trabajar en las dos semanas siguientes. En el tercer trimestre de 2026, último publicado, la EPA registró 2,59 millones de personas paradas y una tasa de paro del 10,18 %.
 
-El **paro registrado** del Servicio Público de Empleo Estatal (SEPE) contabiliza a quienes se inscriben como demandantes de empleo en sus oficinas. Sus cifras suelen ser inferiores a las de la EPA porque excluye a colectivos como los mayores de 25 años que buscan su primer empleo, quienes se dan de baja voluntariamente o quienes están cursando formación. Por su mayor cobertura y su homologación internacional, la EPA es la fuente de referencia preferida por los expertos.
+El **paro registrado** del Servicio Público de Empleo Estatal (SEPE) contabiliza a las personas inscritas como demandantes de empleo que cumplen los criterios estadísticos establecidos. No toda persona inscrita se incluye en esa cifra: se excluyen, por ejemplo, quienes ya tienen empleo y buscan cambiarlo, y algunas personas que cursan estudios oficiales —menores de 25 años o, si son mayores, quienes buscan su primer empleo—. Esto no significa que se excluya a todas las personas sin empleo anterior: el SEPE también publica cuántas personas paradas no habían tenido un contrato previo. La EPA y el paro registrado suelen dar cifras distintas porque la primera es una encuesta basada en criterios internacionales y el segundo, un registro administrativo con reglas propias.
 
-Medir el desempleo real presenta dificultades adicionales. Por un lado, hay motivos que pueden hacer que la cifra real sea **mayor** que la reportada: los **desanimados**, personas que tras buscar empleo sin éxito durante mucho tiempo dejan de buscarlo activamente y por tanto no se contabilizan como paradas aunque aceptarían un empleo si se les ofreciera; y los **subempleados**, personas ocupadas que trabajan menos horas de las que desean, y que las estadísticas oficiales clasifican simplemente como empleadas. Por otro lado, hay motivos que pueden hacer que la cifra sea **menor** de la real: personas registradas como desempleadas para acceder a subsidios que en realidad no buscan empleo activamente, y personas que trabajan en la **economía sumergida**, sin contrato ni registro oficial, y que oficialmente figuran como desempleadas.
+La definición de la EPA también deja fuera algunos problemas de empleo que se estudian con indicadores complementarios. Por ejemplo, las personas **desanimadas** que aceptarían un empleo pero han dejado de buscarlo activamente no se clasifican como paradas; y quienes trabajan menos horas de las que desean se consideran ocupadas, aunque estén subempleadas. Por eso, además de la tasa de paro, conviene observar la duración de la búsqueda y otros indicadores de infrautilización del trabajo.
 
 #### Los efectos del desempleo
 
-El desempleo tiene efectos económicos y sociales. Entre los económicos, reduce la producción de bienes y servicios y, con ella, la calidad de vida, al no aprovechar plenamente el factor trabajo; y aumenta el gasto público en subsidios, lo que resta recursos a otras partidas como educación o sanidad. Entre los sociales, genera desánimo y puede derivar en problemas de salud mental que afectan a la dinámica familiar; y afecta de forma desigual a distintos colectivos —los jóvenes, las personas mayores de 55 años y las mujeres presentan tasas de desempleo más altas que la media—.
+El desempleo tiene efectos económicos y sociales. Entre los económicos, reduce la producción de bienes y servicios y, con ella, la calidad de vida, al no aprovechar plenamente el factor trabajo; y aumenta el gasto público en subsidios, lo que resta recursos a otras partidas como educación o sanidad. Entre los sociales, genera desánimo y puede derivar en problemas de salud mental que afectan a la dinámica familiar. También afecta de forma desigual a distintos colectivos: las mujeres presentan tasas de paro superiores a las de los hombres. Las personas de 55 a 64 años no tienen necesariamente una tasa de paro superior a la media —en el tercer trimestre de 2026 fue del 9,6 %, frente al 10,2 % general—, pero quienes pierden su empleo a edades más avanzadas afrontan más dificultades para reincorporarse y presentan una mayor incidencia del paro de larga duración.
 
 ### Las políticas de empleo
 
-Existen dos tipos de políticas para combatir el desempleo. Las **políticas activas de empleo** buscan mejorar la empleabilidad de los trabajadores y fomentar la creación de empleo: mejorar el funcionamiento del SEPE, fomentar las empresas de trabajo temporal frente al desempleo friccional; ofrecer bonificaciones a la contratación y formación profesional frente al desempleo estructural; facilitar la movilidad laboral y la diversificación de actividades frente al desempleo estacional; y sostener el consumo y la producción mediante ayudas frente al desempleo cíclico.
+Las **políticas activas de empleo** buscan mejorar las posibilidades de encontrar trabajo y favorecer la creación de puestos. La medida más adecuada depende de la causa del desempleo, como resume la @tbl-paro-medidas.
+
+```{r}
+#| label: tbl-paro-medidas
+#| tbl-cap: "Tipos de desempleo, causas y medidas de empleo"
+
+df_paro_medidas <- data.frame(
+  Tipo = c("Friccional", "Estructural", "Estacional", "Cíclico"),
+  Causa = c(
+    "El tiempo necesario para buscar y encontrar un empleo adecuado",
+    "Desajuste entre la formación de las personas y las cualificaciones que necesitan las empresas",
+    "La concentración de la actividad y de las contrataciones en ciertas épocas del año",
+    "La caída de la demanda durante una recesión reduce las ventas y la producción de las empresas"
+  ),
+  Medida_activa = c(
+    "Orientación e intermediación laboral para conectar vacantes y personas que buscan empleo",
+    "Formación continua y recualificación; inversión en educación; bonificaciones a la contratación de colectivos con especiales dificultades, como jóvenes, personas con discapacidad o desempleados de larga duración",
+    "Facilitar la movilidad geográfica voluntaria y diversificar la actividad hacia otros sectores o épocas del año",
+    "Impulsar la producción y el empleo con inversión pública y apoyo temporal a la contratación; sostener el consumo de los hogares para mantener la demanda"
+  ),
+  Ejemplo = c(
+    "Un servicio de empleo orienta a una persona recién titulada y la pone en contacto con una oferta adecuada",
+    "Una trabajadora se forma en competencias digitales que necesita su sector y una empresa recibe una bonificación por contratar a una persona desempleada de larga duración",
+    "Una persona encuentra empleo en otra provincia durante la temporada baja de su sector de origen",
+    "Un programa de obras públicas mantiene actividad y empleo, mientras las prestaciones por desempleo ayudan a las familias a sostener sus compras"
+  )
+)
+
+kable(df_paro_medidas, format = if (knitr::is_latex_output()) "latex" else "html", booktabs = TRUE,
+      col.names = c("Tipo de paro", "Causa", "Medida activa", "Ejemplo")) |>
+  kable_styling(full_width = FALSE, bootstrap_options = c("striped", "hover"),
+                latex_options = c("scale_down", "hold_position"))
+```
+
+En el desempleo cíclico se actúa, por tanto, sobre dos lados de la economía: apoyar la **producción y el empleo** evita que las empresas reduzcan aún más su actividad, mientras que sostener el **consumo de los hogares** ayuda a mantener la demanda. La inversión pública y los incentivos temporales a la contratación son medidas activas; las prestaciones por desempleo, que protegen la renta y el consumo de quienes han perdido su trabajo, son medidas pasivas.
+
+#### El marco institucional
+
+La política de empleo en España se organiza mediante el **Sistema Nacional de Empleo**, una red que reúne al Servicio Público de Empleo Estatal (SEPE) y a los servicios públicos de empleo de las comunidades autónomas. Su coordinación permite combinar objetivos comunes para todo el país con medidas adaptadas a las necesidades de cada territorio. Por ejemplo, las oportunidades laborales y las necesidades de formación pueden ser distintas en una zona industrial que en otra donde predomina el turismo.
+
+El **SEPE** es el organismo estatal. Entre sus funciones principales están gestionar la protección económica por desempleo, ofrecer información sobre el mercado de trabajo y colaborar en la coordinación de las políticas de empleo. Los **servicios autonómicos de empleo** atienden a las personas y empresas de su territorio y llevan a la práctica muchas políticas activas: orientación para buscar trabajo, formación y recualificación profesional e intermediación para poner en contacto ofertas y personas candidatas. La colaboración entre ambos niveles ayuda a que la búsqueda de empleo y la protección por desempleo formen parte de una respuesta coordinada.
+
+En el País Vasco, el servicio autonómico es **Lanbide**, el Servicio Público Vasco de Empleo. Lanbide ofrece orientación personalizada, formación para mejorar las competencias profesionales e intermediación laboral: ayuda a las personas a encontrar oportunidades adecuadas y a las empresas a cubrir sus vacantes. Así, una persona que necesita actualizar sus conocimientos puede recibir orientación y acceder a formación, mientras que una empresa con puestos vacantes puede comunicar sus necesidades al servicio.
 
 Las **políticas pasivas de empleo** no crean empleo directamente, sino que garantizan la renta de quienes lo buscan: las prestaciones por desempleo, condicionadas a haber cotizado un mínimo de tiempo; los subsidios extraordinarios para quienes han agotado esas prestaciones; y las prejubilaciones, compensaciones para trabajadores de mayor edad que se retiran anticipadamente. Estas políticas cumplen una doble función: proveer estabilidad económica a las familias y sostener el consumo interno en periodos de alto desempleo.
