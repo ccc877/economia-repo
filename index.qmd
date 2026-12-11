@@ -13,39 +13,7 @@ En esta página encontrarás los materiales de Economía de 1.º de Bachillerato
 ::: {.resource-section}
 ## Apuntes
 
-Cada tema incluye explicaciones, definiciones, ejemplos y gráficos.
-
-### Unidad 1. Decisión, comportamiento y método
-
-- [La economía: concepto, método y ramas](tema-01.html)
-- [Necesidades, producción y sistemas económicos](tema-02.html)
-- [La economía del comportamiento](tema-03.html)
-
-### Unidad 2. Microeconomía y mercados
-
-- [La empresa y la producción](tema-04.html)
-- [El mercado: oferta, demanda y elasticidad](tema-05.html)
-- [Las estructuras de mercado](tema-06.html)
-- [Los fallos del mercado y el mercado de trabajo](tema-07.html)
-
-### Unidad 3. Macroeconomía y desarrollo
-
-- [La macroeconomía y el Producto Interior Bruto](tema-08.html)
-- [El desarrollo económico](tema-09.html)
-
-### Unidad 4. Sistema financiero y política monetaria
-
-- [El dinero, el sistema financiero y las finanzas personales](tema-10.html)
-- [Los precios, la inflación y la política monetaria](tema-11.html)
-
-### Unidad 5. Política fiscal y sector público
-
-- [Las finanzas públicas y la política fiscal](tema-12.html)
-
-### Unidad 6. Comercio, globalización y retos actuales
-
-- [El comercio internacional](tema-13.html)
-- [La globalización y los retos de la economía actual](tema-14.html)
+Cada tema incluye explicaciones, definiciones, ejemplos y gráficos. Los 14 temas están en el menú lateral, ordenados por unidades.
 :::
 
 ::: {.resource-section}
