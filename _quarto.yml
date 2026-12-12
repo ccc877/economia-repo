@@ -56,8 +56,34 @@ include-in-header:
         nav.appendChild(a);
       }
 
+      // Enlace a los ejercicios, el proyecto hermano: es el simétrico del
+      // que muestran los ejercicios para volver a esta portada. Va como
+      // primer elemento del menú lateral, siempre visible (la barra
+      // superior secundaria se oculta a partir de 992px).
+      function ponerEnlaceEjercicios() {
+        if (window.document.querySelector(".enlace-ejercicios")) return;
+        var lista = window.document.querySelector(
+          "#quarto-sidebar .sidebar-menu-container > ul");
+        if (!lista) return;
+        var esEjercicios = window.location.pathname.indexOf("/ejercicios/") !== -1;
+        var a = window.document.createElement("a");
+        var contenedor = window.document.createElement("div");
+        var elemento = window.document.createElement("li");
+        a.className = "sidebar-item-text sidebar-link enlace-ejercicios";
+        a.href = esEjercicios ? "./index.html" : "./ejercicios/index.html";
+        a.textContent = "Ejercicios de Economía →";
+        a.title = "Ir al cuaderno de ejercicios";
+        a.setAttribute("aria-label", "Ir al cuaderno de ejercicios");
+        contenedor.className = "sidebar-item-container";
+        elemento.className = "sidebar-item";
+        contenedor.appendChild(a);
+        elemento.appendChild(contenedor);
+        lista.insertBefore(elemento, lista.firstChild);
+      }
+
       document.addEventListener("DOMContentLoaded", function () {
         ponerConmutador();
+        ponerEnlaceEjercicios();
         avisarIframes();
         new MutationObserver(avisarIframes).observe(document.documentElement,
           { attributes: true, attributeFilter: ["data-bs-theme", "data-theme"] });
@@ -71,6 +97,10 @@ include-in-header:
         font-size: 1.05rem;
         line-height: 1;
         text-decoration: none;
+      }
+
+      .enlace-ejercicios {
+        font-weight: 600;
       }
     </style>
 
