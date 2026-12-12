@@ -128,8 +128,34 @@ ul.task-list li input[type="checkbox"] {
     nav.appendChild(a);
   }
 
+  // Enlace a los ejercicios, el proyecto hermano: es el simétrico del
+  // que muestran los ejercicios para volver a esta portada. Va como
+  // primer elemento del menú lateral, siempre visible (la barra
+  // superior secundaria se oculta a partir de 992px).
+  function ponerEnlaceEjercicios() {
+    if (window.document.querySelector(".enlace-ejercicios")) return;
+    var lista = window.document.querySelector(
+      "#quarto-sidebar .sidebar-menu-container > ul");
+    if (!lista) return;
+    var esEjercicios = window.location.pathname.indexOf("/ejercicios/") !== -1;
+    var a = window.document.createElement("a");
+    var contenedor = window.document.createElement("div");
+    var elemento = window.document.createElement("li");
+    a.className = "sidebar-item-text sidebar-link enlace-ejercicios";
+    a.href = esEjercicios ? "./index.html" : "./ejercicios/index.html";
+    a.textContent = "Ejercicios de Economía →";
+    a.title = "Ir al cuaderno de ejercicios";
+    a.setAttribute("aria-label", "Ir al cuaderno de ejercicios");
+    contenedor.className = "sidebar-item-container";
+    elemento.className = "sidebar-item";
+    contenedor.appendChild(a);
+    elemento.appendChild(contenedor);
+    lista.insertBefore(elemento, lista.firstChild);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     ponerConmutador();
+    ponerEnlaceEjercicios();
     avisarIframes();
     new MutationObserver(avisarIframes).observe(document.documentElement,
       { attributes: true, attributeFilter: ["data-bs-theme", "data-theme"] });
@@ -143,6 +169,10 @@ ul.task-list li input[type="checkbox"] {
     font-size: 1.05rem;
     line-height: 1;
     text-decoration: none;
+  }
+
+  .enlace-ejercicios {
+    font-weight: 600;
   }
 </style>
 
@@ -711,7 +741,7 @@ window.Quarto = {
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-ciclo" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-pos="H">
+<div id="fig-ciclo" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ciclo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="tema-12_files/figure-html/fig-ciclo-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" data-fig-pos="H" width="576">
